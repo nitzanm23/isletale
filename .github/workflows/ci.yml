@@ -1,4 +1,4 @@
-# CI/CD for StoryLoom
+# CI/CD for IsleTale
 #
 # On every push to main:  check, build and validate  ->  package dist/  ->  deploy to GitHub Pages
 # On every pull request:  check, build and validate only (nothing is published)
@@ -23,10 +23,10 @@ concurrency:
 permissions:
   contents: read
 
-# The site is served from https://nitzanm23.github.io/storyloom/, so every asset URL in the build
-# starts with /storyloom/ (read by vite.config.ts).
+# The site is served from https://nitzanm23.github.io/isletale/, so every asset URL in the build
+# starts with /isletale/ (read by vite.config.ts).
 env:
-  DEPLOY_BASE: /storyloom/
+  DEPLOY_BASE: /isletale/
 
 jobs:
   validate:
@@ -60,7 +60,7 @@ jobs:
       - name: Validate HTML
         run: npx --yes html-validate@11.21.1 --config .github/htmlvalidate.json dist/index.html
 
-      # Serves dist/ with "vite preview" under /storyloom/ and runs Lighthouse 3 times (Chrome is
+      # Serves dist/ with "vite preview" under /isletale/ and runs Lighthouse 3 times (Chrome is
       # preinstalled on GitHub's Ubuntu runners). The build fails if Accessibility, Best Practices or
       # SEO drop below 95. Performance is a warning only. The report link appears in the step log.
       - name: Run Lighthouse CI

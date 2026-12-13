@@ -1,5 +1,5 @@
 /**
- * StoryLoom: modal dialog.
+ * IsleTale: modal dialog.
  *
  * A native <dialog> opened with showModal(), so the browser traps focus inside it, closes it with
  * Escape, and returns focus to where it was. Clicking the backdrop closes it too.
@@ -43,7 +43,7 @@ export function Modal({ open, labelledBy, onClose, children }: Props) {
       {open && (
         <div className="modal-body">
           <div className="modal-heading">
-            <p className="overline">StoryLoom</p>
+            <p className="overline">IsleTale</p>
             <button
               type="button"
               className="icon-button"

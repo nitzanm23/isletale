@@ -1,8 +1,8 @@
 /**
- * StoryLoom: Vite config.
+ * IsleTale: Vite config.
  *
  * Build settings and the PWA: manifest, icons, and the precached app. DEPLOY_BASE sets the base
- * path, such as /storyloom/ on GitHub Pages.
+ * path, such as /isletale/ on GitHub Pages.
  */
 
 import react from "@vitejs/plugin-react";
@@ -24,8 +24,8 @@ export default defineConfig({
       ],
       manifest: {
         id: "./",
-        name: "StoryLoom - Build a world. Tell your story.",
-        short_name: "StoryLoom",
+        name: "IsleTale - Build a world. Tell your story.",
+        short_name: "IsleTale",
         description:
           "Build a little 3D island, write branching conversations, puzzles, and endings, then play your story.",
         theme_color: "#d3e3df",

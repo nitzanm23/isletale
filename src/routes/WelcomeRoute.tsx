@@ -1,7 +1,7 @@
 /**
- * StoryLoom: welcome screen.
+ * IsleTale: welcome screen.
  *
- * The first thing a visitor sees: what StoryLoom is, a way into the demo story, and a way to build
+ * The first thing a visitor sees: what IsleTale is, a way into the demo story, and a way to build
  * their own. Pointing at either button starts loading the 3D world, so it is ready on arrival.
  */
 

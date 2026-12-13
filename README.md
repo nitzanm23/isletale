@@ -2,14 +2,14 @@
 
 <div align="center">
 
-  <img src="./public/brand/logo.svg" alt="StoryLoom logo" width="420" />
+  <img src="./public/brand/logo.svg" alt="IsleTale logo" width="420" />
 
-  <h1>✨ StoryLoom</h1>
+  <h1>✨ IsleTale</h1>
 
   <h3>A 3D story workshop: build a little island world, write branching conversations, puzzles, and endings, then play them, built with React, TypeScript, and Three.js.</h3>
 
   <p>
-    <a href="https://nitzanm23.github.io/storyloom/">
+    <a href="https://nitzanm23.github.io/isletale/">
       <img src="https://img.shields.io/badge/🌐_Live_Demo-Visit-4CAF50?style=for-the-badge" alt="Open the live demo" />
     </a>
   </p>
@@ -21,26 +21,26 @@
     <img src="https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white" alt="Vite" />
     <img src="https://img.shields.io/badge/PWA-5A0FC8?logo=pwa&logoColor=white" alt="Progressive Web App" />
     <img src="https://img.shields.io/badge/Tests-Vitest-6E9F18?logo=vitest&logoColor=white" alt="Tested with Vitest" />
-    <a href="https://github.com/nitzanm23/storyloom/actions/workflows/ci.yml">
-      <img src="https://github.com/nitzanm23/storyloom/actions/workflows/ci.yml/badge.svg" alt="CI status" />
+    <a href="https://github.com/nitzanm23/isletale/actions/workflows/ci.yml">
+      <img src="https://github.com/nitzanm23/isletale/actions/workflows/ci.yml/badge.svg" alt="CI status" />
     </a>
   </p>
 
 </div>
 
 <p align="center">
-  <img src="./docs/demo.gif" alt="StoryLoom demo on desktop: the welcome screen, a conversation with the lanternkeeper, collecting the glimmer, solving the sigil puzzle, reaching an ending, and placing a new character in the workshop" width="100%" />
+  <img src="./docs/demo.gif" alt="IsleTale demo on desktop: the welcome screen, a conversation with the lanternkeeper, collecting the glimmer, solving the sigil puzzle, reaching an ending, and placing a new character in the workshop" width="100%" />
 </p>
 
 ---
 
 ## 🎯 Overview
 
-**StoryLoom** is a small game and the tool to make it. You walk around a low-poly floating island in 3D, talk to its characters, collect what you find, and solve a sigil puzzle to reach one of the story's endings. Then you switch to **Create** and make your own: place characters, notes, collectibles, puzzles, and gates on the island, write their branching conversations, and decide what each one needs and unlocks.
+**IsleTale** is a small game and the tool to make it. You walk around a low-poly floating island in 3D, talk to its characters, collect what you find, and solve a sigil puzzle to reach one of the story's endings. Then you switch to **Create** and make your own: place characters, notes, collectibles, puzzles, and gates on the island, write their branching conversations, and decide what each one needs and unlocks.
 
 It opens with a complete demo story, _The Lanternkeeper's Promise_, which has two routes and two endings. Everything you build is checked for broken links before you can play it, saved in your browser, and can be exported as a file and imported again.
 
-> **Scope:** A frontend demo with no server. The story you are working on is saved in your own browser (`localStorage`), and stories move between browsers as `.storyloom.json` files. The island itself is the shared stage of every story. What you place on it is yours.
+> **Scope:** A frontend demo with no server. The story you are working on is saved in your own browser (`localStorage`), and stories move between browsers as `.isletale.json` files. The island itself is the shared stage of every story. What you place on it is yours.
 
 ---
 
@@ -75,7 +75,7 @@ The island stays in front of you the whole time. A toolbar at the bottom opens o
 - **Building made simple:** A toolbar opens one thing at a time: the add tray, the objects, an object's editor, or the story. Clicking an object on the island offers its quick actions, new story pieces open ready to write, and the rarer settings are folded away. Undo and redo cover up to 60 steps.
 - **One design for every screen, from 320 px up:** On phones the journal is a short card under the island, the toolbar and tray sit at the bottom, and editors and story moments rise as sheets. Nothing covers the island while you place things. The camera widens its view on narrow screens so the whole island always fits, story moments center beside the journal on wide screens, and phones held sideways keep the desktop layout in a shorter frame.
 - **Story check:** Missing endings, links to deleted objects or parts, flags nothing sets, and puzzles without a valid code are listed before a playtest. A story with errors cannot be played until they are fixed.
-- **Import and export:** Stories travel as `.storyloom.json` files. Imports are checked field by field, and anything unexpected is rejected or dropped.
+- **Import and export:** Stories travel as `.isletale.json` files. Imports are checked field by field, and anything unexpected is rejected or dropped.
 - **Keyboard and screen readers:** Every action works from the keyboard, object name tags are real buttons, panels move focus to their title and close with Escape (keeping what was typed), and dialogs use the native `<dialog>`.
 - **Install and offline:** A PWA with maskable icons. Updates wait for your consent, because reloading ends the current playthrough.
 - A responsive layout from 390 px up, a **Reduce motion** setting that follows the system preference, and a fallback renderer for browsers without WebGL.
@@ -94,7 +94,7 @@ The island stays in front of you the whole time. A toolbar at the bottom opens o
 - **Safe saving:** If the saved story cannot be read, the demo opens and autosave stays off until you choose a new story, so the unreadable copy is never overwritten. Storage goes through a `StoryRepository` interface, so a server can replace the browser without touching the components.
 - **Validated imports:** `story/parse.ts` checks every field, limit, and position (objects must stand on walkable ground), rejects duplicate ids, and drops undeclared properties. Story text is always rendered as text, never as HTML.
 - **Hash routing on purpose:** The three screens are routes (`#/`, `#/play`, `#/create`) with React Router. GitHub Pages serves static files only and cannot send every path to `index.html`, so the routes live in the address's hash.
-- **One origin, many projects:** The storage keys follow the `storyloom:story:v1` convention (with `storyloom:sound:v1` for the sound choice) because my projects share one GitHub Pages origin.
+- **One origin, many projects:** The storage keys follow the `isletale:story:v1` convention (with `isletale:sound:v1` for the sound choice) because my projects share one GitHub Pages origin.
 
 ---
 
@@ -165,7 +165,7 @@ npm test
 ## 📁 Project Structure
 
 ```text
-storyloom/
+isletale/
 ├── index.html            # app shell: metadata, social preview, #root
 ├── vite.config.ts        # build, base path (DEPLOY_BASE), the PWA manifest, and Vitest settings
 ├── tsconfig.json         # TypeScript projects: tsconfig.app.json (src/) and tsconfig.node.json (tests, scripts, config)
@@ -216,7 +216,7 @@ Then open the address Vite prints (usually `http://localhost:5173`). To try impo
 
 ### CI & deployment
 
-Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run check`, the production build with `DEPLOY_BASE=/storyloom/`, `html-validate` on the built page, and Lighthouse CI, which fails the run if Accessibility, Best Practices, or SEO drop below 95. Pushes to `main` that pass publish that same `dist/` folder to GitHub Pages. Dependabot opens one grouped update a month for minor and patch versions of the npm packages, a separate pull request for each major version, and one grouped update for the workflow's actions. TypeScript and Node types majors are skipped, for the reasons in `dependabot.yml`.
+Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run check`, the production build with `DEPLOY_BASE=/isletale/`, `html-validate` on the built page, and Lighthouse CI, which fails the run if Accessibility, Best Practices, or SEO drop below 95. Pushes to `main` that pass publish that same `dist/` folder to GitHub Pages. Dependabot opens one grouped update a month for minor and patch versions of the npm packages, a separate pull request for each major version, and one grouped update for the workflow's actions. TypeScript and Node types majors are skipped, for the reasons in `dependabot.yml`.
 
 ---
 
@@ -224,7 +224,7 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run 
 
 <table>
   <tr>
-    <td width="64%" valign="top"><img src="./docs/screenshots/desktop.png" alt="StoryLoom on desktop: a conversation with Finn, the lanternkeeper, over the 3D island, with the journal" width="100%" /></td>
+    <td width="64%" valign="top"><img src="./docs/screenshots/desktop.png" alt="IsleTale on desktop: a conversation with Finn, the lanternkeeper, over the 3D island, with the journal" width="100%" /></td>
     <td width="18%" valign="top"><img src="./docs/screenshots/mobile.png" alt="The welcome screen on mobile, with the island above it" width="100%" /></td>
     <td width="18%" valign="top"><img src="./docs/screenshots/mobile-create.png" alt="Creating on mobile: the island with the add tray and toolbar at the bottom" width="100%" /></td>
   </tr>
@@ -263,7 +263,7 @@ Every push and pull request runs [`ci.yml`](.github/workflows/ci.yml): `npm run 
 
 ## 🙏 Credits & License
 
-- **Artwork & sound:** The logo, app icons, every 3D model, and every sound are my own, built in code from Three.js primitives and Web Audio oscillators.
+- **Artwork & sound:** The logo, the mark, the app icons, every 3D model, and every sound are my own, built in code from Three.js primitives and Web Audio oscillators.
 - **Fonts, icons & libraries:** DM Sans and DM Serif Display (OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)), Lucide (ISC), Three.js (MIT), React and React Router (MIT).
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
 

@@ -3,7 +3,7 @@
 /// <reference types="vite-plugin-pwa/react" />
 
 /**
- * StoryLoom: type declarations.
+ * IsleTale: type declarations.
  *
  * Vite and PWA client types, including the React hook that registers the service worker.
  */

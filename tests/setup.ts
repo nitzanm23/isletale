@@ -1,5 +1,5 @@
 /**
- * StoryLoom: test setup.
+ * IsleTale: test setup.
  *
  * Unmounts rendered components after each test that runs in the simulated browser, so every test
  * starts from an empty page.

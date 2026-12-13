@@ -1,5 +1,5 @@
 /**
- * StoryLoom: studio state.
+ * IsleTale: studio state.
  *
  * One provider holds everything the screens share: the story and its history, the current
  * playthrough, the workspace, and a handle to the 3D world. Components read it with useStudio() and

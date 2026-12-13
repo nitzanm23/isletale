@@ -1,5 +1,5 @@
 /**
- * StoryLoom: sound tests.
+ * IsleTale: sound tests.
  *
  * Which story moments ring a chime, the saved sound choice, and the soundscape itself, run against
  * a stand-in AudioContext that records what is built and played: nothing sounds until start(), the

@@ -1,5 +1,5 @@
 /**
- * StoryLoom: the open story.
+ * IsleTale: the open story.
  *
  * Holds the story being edited and played, with its undo history, and saves every new version
  * through the story repository as it is made. If the saved story could not be read when the page

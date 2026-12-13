@@ -1,7 +1,7 @@
 /**
- * StoryLoom: offline and updates.
+ * IsleTale: offline and updates.
  *
- * Registers the service worker that keeps StoryLoom working offline (production builds only). When
+ * Registers the service worker that keeps IsleTale working offline (production builds only). When
  * a new version has downloaded, it asks before reloading, because a reload ends the current
  * playthrough. The story itself is always saved. The note that the app works offline closes itself.
  */
@@ -33,8 +33,8 @@ export function OfflineStatus() {
     <div className="update-card" role="status">
       <p>
         {needRefresh
-          ? "A new version of StoryLoom is ready. Updating restarts the current playthrough. Your story stays saved."
-          : "StoryLoom is ready to use offline."}
+          ? "A new version of IsleTale is ready. Updating restarts the current playthrough. Your story stays saved."
+          : "IsleTale is ready to use offline."}
       </p>
       <div>
         {needRefresh && (

@@ -1,5 +1,5 @@
 /**
- * StoryLoom: header.
+ * IsleTale: header.
  *
  * The brand, the switch between playing and creating, day or night, the starting view, and the
  * field guide.
@@ -28,7 +28,7 @@ export function Header() {
           alt=""
         />
         <span className="brand-name">
-          StoryLoom
+          IsleTale
           <span className="brand-tagline">Build a world. Tell your story.</span>
         </span>
       </Link>

@@ -1,5 +1,5 @@
 /**
- * StoryLoom: soundscape.
+ * IsleTale: soundscape.
  *
  * The island's sound, made in the browser with the Web Audio API rather than played from files:
  * nothing to download, nothing to license, and every part follows the world. A soft chord and the

@@ -1,5 +1,5 @@
 /**
- * StoryLoom: objects panel.
+ * IsleTale: objects panel.
  *
  * Every object on the island, with what it does. Choosing one opens it for editing. So does
  * choosing it on the island and pressing Edit.

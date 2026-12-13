@@ -1,5 +1,5 @@
 /**
- * StoryLoom: story cues.
+ * IsleTale: story cues.
  *
  * Which chime a moment of play deserves, read from how the playthrough changed: an ending, an item
  * collected, a flag earned (a puzzle solved or a secret learned), or a new conversation opened.

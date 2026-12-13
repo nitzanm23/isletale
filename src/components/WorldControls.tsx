@@ -1,5 +1,5 @@
 /**
- * StoryLoom: world controls.
+ * IsleTale: world controls.
  *
  * Day or night, sound on or off, and back to the starting view, beside the field guide in the
  * header. Each story opens in its own light. The player's choice lasts until the story's light

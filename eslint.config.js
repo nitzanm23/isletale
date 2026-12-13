@@ -1,5 +1,5 @@
 /**
- * StoryLoom: ESLint config.
+ * IsleTale: ESLint config.
  *
  * Recommended JavaScript and TypeScript rules, the rules of React hooks, accessibility rules for
  * the JSX (eslint-plugin-jsx-a11y-x, the ESLint community's maintained edition of jsx-a11y, which

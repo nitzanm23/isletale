@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 /**
- * StoryLoom: app tests.
+ * IsleTale: app tests.
  *
  * The real app in a simulated browser (happy-dom), with a stand-in for the 3D world: the welcome
  * screen, playing the demo to an ending with the keyboard, the sigil puzzle, placing and editing

@@ -1,5 +1,5 @@
 /**
- * StoryLoom: soundscape hook.
+ * IsleTale: soundscape hook.
  *
  * Connects the soundscape to the app: it starts when the player turns the sound on and stops when
  * they turn it off, follows the time of day, rings a chime for each story moment, and goes quiet

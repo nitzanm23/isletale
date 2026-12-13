@@ -1,5 +1,5 @@
 /**
- * StoryLoom: story storage.
+ * IsleTale: story storage.
  *
  * Where the open story is saved. The rest of the app only knows the StoryRepository interface, so a
  * different store, such as a server, can replace this browser one without changing any component.
@@ -10,7 +10,7 @@ import type { Story } from "./model";
 import { parseStory } from "./parse";
 
 /** localStorage key for the open story. */
-export const STORY_KEY = "storyloom:story:v1";
+export const STORY_KEY = "isletale:story:v1";
 
 export interface LoadResult {
   story: Story;

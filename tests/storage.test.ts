@@ -1,5 +1,5 @@
 /**
- * StoryLoom: storage tests.
+ * IsleTale: storage tests.
  *
  * Saving and loading in the browser, reading story files, and the import checks that reject broken
  * or unsafe stories without touching the open one.
@@ -58,13 +58,13 @@ test("a full or blocked store reports that it did not save", () => {
 test("exported files are named after the story", () => {
   assert.equal(
     storyFileName(demo),
-    "the-lanternkeeper-s-promise.storyloom.json",
+    "the-lanternkeeper-s-promise.isletale.json",
   );
-  assert.equal(storyFileName({ ...demo, title: "✦✦" }), "story.storyloom.json");
+  assert.equal(storyFileName({ ...demo, title: "✦✦" }), "story.isletale.json");
 });
 
 test("story files are read and checked, and bad files explain the problem", async () => {
-  const file = (text: string) => new File([text], "story.storyloom.json");
+  const file = (text: string) => new File([text], "story.isletale.json");
   assert.equal((await readStoryFile(file(JSON.stringify(demo)))).id, demo.id);
   await assert.rejects(readStoryFile(file("not json")), /not a story file/);
   await assert.rejects(

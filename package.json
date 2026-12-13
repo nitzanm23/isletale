@@ -1,5 +1,5 @@
 {
-  "name": "storyloom",
+  "name": "isletale",
   "version": "1.0.0",
   "private": true,
   "description": "A 3D story workshop: build a little island world, write branching conversations, puzzles, and endings, then play them. Built with React, TypeScript, and Three.js.",

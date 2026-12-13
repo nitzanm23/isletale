@@ -1,5 +1,5 @@
 /**
- * StoryLoom: island tests.
+ * IsleTale: island tests.
  *
  * Walking on the island (every demo object can be reached, but not the water or the open sky)
  * and the 3D models (every kind builds with real geometry).

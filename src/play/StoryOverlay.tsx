@@ -1,5 +1,5 @@
 /**
- * StoryLoom: story moments.
+ * IsleTale: story moments.
  *
  * What appears over the world while playing: an open conversation, a sigil puzzle, or the ending.
  * Each one can be played from the keyboard: number keys pick a choice or a sigil, Backspace removes

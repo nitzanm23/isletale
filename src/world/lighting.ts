@@ -1,5 +1,5 @@
 /**
- * StoryLoom: light and sky.
+ * IsleTale: light and sky.
  *
  * The lights over the island and the sky color behind it, blended between day and night. The
  * time-of-day slider sets a target from 0 (day) to 1 (night). The light eases toward it each frame.

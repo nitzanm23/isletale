@@ -1,5 +1,5 @@
 /**
- * StoryLoom: object labels.
+ * IsleTale: object labels.
  *
  * A name tag floating over each story object the player can visit. The tags are real HTML buttons
  * placed over the 3D view every frame, so they stay sharp, can be reached with the keyboard, and

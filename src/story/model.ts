@@ -1,5 +1,5 @@
 /**
- * StoryLoom: story model.
+ * IsleTale: story model.
  *
  * The types every part of the app shares: a story, the objects placed on the island, their
  * dialogue, and a play session. Also the limits a story must stay within and the factories that

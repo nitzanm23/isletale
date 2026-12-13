@@ -1,12 +1,12 @@
 /**
- * StoryLoom: sound preference.
+ * IsleTale: sound preference.
  *
- * Whether the player turned the sound on, remembered between visits under storyloom:sound:v1.
+ * Whether the player turned the sound on, remembered between visits under isletale:sound:v1.
  * Sound is off until the player asks for it. Anything unreadable counts as off.
  */
 
 /** localStorage key for the sound preference. */
-export const SOUND_KEY = "storyloom:sound:v1";
+export const SOUND_KEY = "isletale:sound:v1";
 
 type Store = Pick<Storage, "getItem" | "setItem">;
 

@@ -1,5 +1,5 @@
 /**
- * StoryLoom: add tray.
+ * IsleTale: add tray.
  *
  * A short tray above the toolbar with everything that can be placed, so the island stays in view.
  * It suggests the next step toward a playable story. Choosing an object closes the tray. The next

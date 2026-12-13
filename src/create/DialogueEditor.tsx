@@ -1,5 +1,5 @@
 /**
- * StoryLoom: conversation editor.
+ * IsleTale: conversation editor.
  *
  * Writes one object's branching conversation as a list of parts, one open at a time. Each part has
  * what is said and up to four player choices. A choice can lead to another part, straight into a

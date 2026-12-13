@@ -1,21 +1,21 @@
 /**
- * StoryLoom: story files.
+ * IsleTale: story files.
  *
- * Exporting a story as a .storyloom.json download and reading one back from a chosen file.
+ * Exporting a story as a .isletale.json download and reading one back from a chosen file.
  */
 
 import { MAX_FILE_SIZE, type Story } from "./model";
 import { parseStory } from "./parse";
 
 // --- Export ---
-/** A file name from the story title, such as "the-lanternkeeper-s-promise.storyloom.json". */
+/** A file name from the story title, such as "the-lanternkeeper-s-promise.isletale.json". */
 export function storyFileName(story: Story): string {
   const slug = story.title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 60);
-  return `${slug || "story"}.storyloom.json`;
+  return `${slug || "story"}.isletale.json`;
 }
 
 /** Downloads the story as formatted JSON. */
@@ -44,7 +44,7 @@ export async function readStoryFile(file: File): Promise<Story> {
     data = JSON.parse(await file.text());
   } catch {
     throw new Error(
-      "This file is not a story file. Choose a .storyloom.json file.",
+      "This file is not a story file. Choose a .isletale.json file.",
     );
   }
   return parseStory(data);

@@ -1,5 +1,5 @@
 /**
- * StoryLoom: studio layout.
+ * IsleTale: studio layout.
  *
  * The frame every screen shares: the 3D world behind everything, the header, the footer, messages,
  * and dialogs. The current route fills the middle.

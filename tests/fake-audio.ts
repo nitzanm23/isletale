@@ -1,5 +1,5 @@
 /**
- * StoryLoom: a stand-in AudioContext.
+ * IsleTale: a stand-in AudioContext.
  *
  * Enough of the Web Audio API for the soundscape to build its sound into, recording what it starts
  * and the levels it aims for, so tests can check the sound without a speaker. allow = false acts

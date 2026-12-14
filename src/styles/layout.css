@@ -120,30 +120,35 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   justify-self: start;
+  border-radius: 12px;
   color: var(--ink);
   text-decoration: none;
 }
 
-.brand-mark {
-  border-radius: 12px;
-  box-shadow: var(--shadow-soft);
+.brand img {
+  display: block;
+  width: auto;
+  height: 40px;
 }
 
-.brand-name {
-  display: grid;
-  font-size: 26px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+.brand-night,
+[data-time="night"] .brand-day {
+  display: none;
+}
+
+[data-time="night"] .brand-night {
+  display: block;
 }
 
 .brand-tagline {
+  max-width: 9.5em;
   color: var(--muted);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
+  line-height: 1.35;
 }
 
 .mode-switch {

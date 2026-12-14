@@ -19,18 +19,38 @@ export function Header() {
   const preload = () => void loadWorld();
   return (
     <header className="studio-header">
-      <Link className="brand" to="/">
-        <img
-          className="brand-mark"
-          src={`${import.meta.env.BASE_URL}brand/mark.svg`}
-          width="40"
-          height="40"
-          alt=""
-        />
-        <span className="brand-name">
-          IsleTale
-          <span className="brand-tagline">Build a world. Tell your story.</span>
-        </span>
+      <Link className="brand" to="/" aria-label="IsleTale">
+        {/* The full logo, or only the mark where the header is narrow. The night sky gets the
+            version with light lettering. */}
+        <picture className="brand-day">
+          <source
+            media="(max-width: 760px)"
+            srcSet={`${import.meta.env.BASE_URL}brand/mark.svg`}
+            width="38"
+            height="38"
+          />
+          <img
+            src={`${import.meta.env.BASE_URL}brand/logo.svg`}
+            width="138"
+            height="40"
+            alt=""
+          />
+        </picture>
+        <picture className="brand-night">
+          <source
+            media="(max-width: 760px)"
+            srcSet={`${import.meta.env.BASE_URL}brand/mark.svg`}
+            width="38"
+            height="38"
+          />
+          <img
+            src={`${import.meta.env.BASE_URL}brand/logo-dark.svg`}
+            width="138"
+            height="40"
+            alt=""
+          />
+        </picture>
+        <span className="brand-tagline">Build a world. Tell your story.</span>
       </Link>
 
       <nav className="mode-switch" aria-label="Mode">

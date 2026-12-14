@@ -116,7 +116,7 @@ export function findPath(start: Point, goal: Point, bridge = false): Point[] {
   });
   const source = snap(start);
   const target = snap(goal);
-  // g: the distance walked so far; f: g plus the straight-line distance still to go
+  // g is the distance walked so far, and f is g plus the straight-line distance still to go
   const open = [{ p: source, g: 0, f: distance(source, target) }];
   const best = new Map([[key(source), 0]]);
   const parent = new Map<string, Point>();

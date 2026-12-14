@@ -32,7 +32,7 @@
 </div>
 
 <p align="center">
-  <img src="./docs/demo.gif" alt="IsleTale demo on desktop: the welcome screen, a conversation with the lanternkeeper, collecting the glimmer, solving the sigil puzzle, reaching an ending, and placing a new character in the workshop" width="100%" />
+  <img src="./docs/demo.gif" alt="IsleTale demo on desktop: the welcome screen, a conversation with the lanternkeeper, collecting the glimmer, solving the sigil puzzle, reaching an ending, and placing a new character in the workshop" width="640" />
 </p>
 
 ---
@@ -55,6 +55,8 @@ It opens with a complete demo story, _The Lanternkeeper's Promise_, which has tw
 4. In a conversation, pick an answer with the mouse or the number keys **1** to **4**. Some answers need an item from your satchel or something you did earlier.
 5. A sigil puzzle takes the symbols in the right order: click them or press **1** to **4**, **Backspace** to remove the last one, and **Enter** to try. The clue is somewhere in the story.
 6. Reach an ending, then **Try another path** to play the other route.
+
+---
 
 ## 🛠️ How to Create
 

@@ -103,7 +103,7 @@
     font-size: 12px;
   }
 
-  .credit p:first-child {
+  .credit p:first-of-type {
     display: none;
   }
 

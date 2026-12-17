@@ -23,6 +23,21 @@ export function BottomBar() {
         </span>
       </p>
       <div className="credit">
+        {/* A small logo before the credit, swapped for the night sky like the header's */}
+        <img
+          className="credit-logo credit-logo-day"
+          src={`${import.meta.env.BASE_URL}brand/logo.svg`}
+          width="138"
+          height="40"
+          alt=""
+        />
+        <img
+          className="credit-logo credit-logo-night"
+          src={`${import.meta.env.BASE_URL}brand/logo-dark.svg`}
+          width="138"
+          height="40"
+          alt=""
+        />
         <p>Story workshop · Portfolio demonstration</p>
         <p>
           &copy; {new Date().getFullYear()} IsleTale. Built by{" "}

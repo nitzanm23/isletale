@@ -134,11 +134,14 @@
 }
 
 .brand-night,
-[data-time="night"] .brand-day {
+.credit-logo-night,
+[data-time="night"] .brand-day,
+[data-time="night"] .credit-logo-day {
   display: none;
 }
 
-[data-time="night"] .brand-night {
+[data-time="night"] .brand-night,
+[data-time="night"] .credit-logo-night {
   display: block;
 }
 
@@ -232,9 +235,17 @@
 .credit {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
   column-gap: 14px;
   color: var(--muted);
+}
+
+/* Sized to the one-line bar, a little quieter than the header's logo */
+.credit-logo {
+  width: auto;
+  height: 22px;
+  opacity: 0.9;
 }
 
 .credit-link {

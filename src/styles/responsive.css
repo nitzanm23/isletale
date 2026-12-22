@@ -65,7 +65,7 @@
     font-size: 15px;
   }
 
-  /* Header: the mark, the mode switch, and round buttons */
+  /* Header: the logo (the mark only on phones), the mode switch, and round buttons */
   .studio-header {
     top: 10px;
     grid-template-columns: auto 1fr auto;

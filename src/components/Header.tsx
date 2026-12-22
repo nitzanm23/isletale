@@ -20,11 +20,12 @@ export function Header() {
   return (
     <header className="studio-header">
       <Link className="brand" to="/" aria-label="IsleTale">
-        {/* The full logo, or only the mark where the header is narrow. The night sky gets the
+        {/* The full logo, or only the mark on phones, where the world controls need its room.
+            Above 540 pixels the whole logo fits beside them. The night sky gets the
             version with light lettering. */}
         <picture className="brand-day">
           <source
-            media="(max-width: 760px)"
+            media="(max-width: 540px)"
             srcSet={`${import.meta.env.BASE_URL}brand/mark.svg`}
             width="38"
             height="38"
@@ -38,7 +39,7 @@ export function Header() {
         </picture>
         <picture className="brand-night">
           <source
-            media="(max-width: 760px)"
+            media="(max-width: 540px)"
             srcSet={`${import.meta.env.BASE_URL}brand/mark.svg`}
             width="38"
             height="38"

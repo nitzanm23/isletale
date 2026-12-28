@@ -38,7 +38,7 @@ export function createLighting(
   });
   sun.shadow.normalBias = 0.04;
 
-  // A cool light from behind that outlines the island's edge
+  // A cool light from behind that outlines the island's edge.
   const rim = new T.DirectionalLight("#b8d6ef", 1.3);
   rim.position.set(8, 5, -8);
 
@@ -52,7 +52,7 @@ export function createLighting(
       hemisphere.intensity = 2.2 - night * 1.45;
       sun.color.copy(SUN.day).lerp(SUN.night, night);
       if (compatibility) {
-        // The SVG renderer has no shadows or tone mapping, so it needs softer, flatter light
+        // The SVG renderer has no shadows or tone mapping, so it needs softer, flatter light.
         (renderer as SVGRenderer).setClearColor(sky, 1);
         softAmbient.color.set("#84937d").multiplyScalar(1 - night * 0.6);
         sun.intensity = 0.8 - night * 0.55;

@@ -16,6 +16,7 @@ interface Props {
   children: ReactNode;
 }
 
+/** A native modal dialog that closes with Escape or a click on the backdrop. */
 export function Modal({ open, labelledBy, onClose, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
 
@@ -36,7 +37,7 @@ export function Modal({ open, labelledBy, onClose, children }: Props) {
       aria-labelledby={labelledBy}
       onClose={onClose}
       onClick={(event) => {
-        // A click on the dialog element itself, not its content, is a click on the backdrop
+        // A click on the dialog element itself, not its content, is a click on the backdrop.
         if (event.target === event.currentTarget) onClose();
       }}
     >

@@ -32,13 +32,13 @@ test("each story moment has its chime, and an ordinary step has none", () => {
   assert.equal(cueFor(start, session({ inventory: ["charm"] })), "collect");
   assert.equal(cueFor(start, session({ flags: ["gate-open"] })), "discover");
   assert.equal(cueFor(start, session({ ending: "Home at last." })), "ending");
-  // An ending that also gives an item rings once, as an ending
+  // An ending that also gives an item rings once, as an ending.
   assert.equal(
     cueFor(start, session({ ending: "Done.", inventory: ["charm"] })),
     "ending",
   );
   assert.equal(cueFor(start, session({ message: "Too far away." })), null);
-  // Closing a conversation is quiet
+  // Closing a conversation is quiet.
   assert.equal(cueFor(session({ active: "finn" }), start), null);
 });
 
@@ -111,7 +111,7 @@ test("a browser that holds the sound back gets another try later", async () => {
   await vi.advanceTimersByTimeAsync(1000);
   assert.equal(FakeAudioContext.last.state, "suspended");
 
-  // Still held back: start reports it, and nothing fades in
+  // Still held back: start reports it, and nothing fades in.
   const targets = master().targets.length;
   assert.equal(await scape.start(), false);
   assert.equal(master().targets.length, targets);
@@ -127,7 +127,7 @@ test("chimes ring only while the sound is on, each with its own notes", async ()
   const audio = FakeAudioContext.last;
   const before = audio.started.length;
   scape.cue("collect");
-  // Three notes, each with its octave: six tones
+  // Three notes, each with its octave: six tones.
   assert.equal(audio.started.length - before, 6);
   scape.cue("ending");
   assert.equal(audio.started.length - before, 6 + 10);
@@ -174,7 +174,7 @@ test("stopping fades out and rests the device; disposing closes it", async () =>
   await vi.advanceTimersByTimeAsync(1000);
   assert.equal(audio.state, "suspended");
 
-  // Nothing calls while stopped
+  // Nothing calls while stopped.
   const before = audio.started.length;
   await vi.advanceTimersByTimeAsync(10_000);
   assert.equal(audio.started.length, before);

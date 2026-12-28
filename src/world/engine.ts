@@ -123,7 +123,7 @@ export function createWorld(
   function clickToCreate(hit: Hit) {
     if (!state.placing) return events.onSelect(hit.decoration);
     if (hit.ground && walkable(hit.ground)) {
-      // One decimal place is plenty, and keeps exported story files tidy
+      // One decimal place is plenty, and keeps exported story files tidy.
       const round = (n: number) => Math.round(n * 10) / 10;
       events.onPlace({ x: round(hit.ground.x), z: round(hit.ground.z) });
     } else events.onMessage("Choose an open spot on the main island.");
@@ -157,7 +157,7 @@ export function createWorld(
     if (document.hidden) return;
     if (view.compatibility && time - lastDrawn < COMPATIBILITY_FRAME_MS) return;
     lastDrawn = time;
-    // Seconds since the last frame, capped so a long pause does not make everything jump
+    // Seconds since the last frame, capped so a long pause does not make everything jump.
     const dt = Math.min((time - last) / 1000 || 0, 0.2);
     last = time;
     t += dt;

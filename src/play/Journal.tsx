@@ -20,6 +20,7 @@ import { useStudio } from "../app/StudioProvider";
 import { entityName } from "../story/model";
 import { entityHint } from "../story/runtime";
 
+/** The adventure journal: the goal, the satchel, and places and people. */
 export function Journal() {
   const { story, session, world, workspace, dispatch } = useStudio();
   const places = story.entities.filter((e) => e.behavior !== "scenery");

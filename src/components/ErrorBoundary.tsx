@@ -7,6 +7,7 @@
 
 import { Component, type ErrorInfo, type ReactNode } from "react";
 
+/** Shows a recovery screen when something in the app throws. */
 export class ErrorBoundary extends Component<
   { children: ReactNode },
   { failed: boolean }

@@ -23,6 +23,7 @@ import { TEXT_LIMITS, THEMES, themes, type Theme } from "../story/model";
 import { TextField } from "./fields";
 import { Panel } from "./Panel";
 
+/** The story's readiness, its details and the story file. */
 export function StoryPanel() {
   const { story, edit, workspace, dispatch, saved, importFile } = useStudio();
   const file = useRef<HTMLInputElement>(null);
@@ -34,7 +35,7 @@ export function StoryPanel() {
 
   return (
     <Panel title="Your story" overline="Story">
-      {/* ---- Check ---- */}
+      {/* --- Check --- */}
       <section
         className={`check-summary${errors ? " has-errors" : ""}`}
         aria-labelledby="check-title"
@@ -84,7 +85,7 @@ export function StoryPanel() {
         )}
       </section>
 
-      {/* ---- Details ---- */}
+      {/* --- Details --- */}
       <h3 className="section-title">About the story</h3>
       <TextField
         label="Title"
@@ -137,7 +138,7 @@ export function StoryPanel() {
           : "Move the starting point"}
       </button>
 
-      {/* ---- File ---- */}
+      {/* --- File --- */}
       <h3 className="section-title">Story file</h3>
       <p className={`save-state${saved ? "" : " unsaved"}`}>
         {saved ? (

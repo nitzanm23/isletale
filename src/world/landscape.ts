@@ -51,7 +51,7 @@ const grass = mat("#9fb98a");
 function buildIsland(scene: T.Scene) {
   const terrain = new T.Group();
   scene.add(terrain);
-  // The grassy top, its rim, and the rocky underside tapering to a point
+  // The grassy top, its rim, and the rocky underside tapering to a point.
   mesh(
     new T.CylinderGeometry(7, 6.5, 0.65, 48, 1, true),
     [side, grass, side],
@@ -77,7 +77,7 @@ function buildIsland(scene: T.Scene) {
     -0.68,
   );
 
-  // Rocks around the edge
+  // Rocks around the edge.
   for (let i = 0; i < 20; i++) {
     const angle = i * 2.4;
     const radius = 5.9 + (i % 3) * 0.25;
@@ -145,7 +145,7 @@ function ribbon(
   const indices: number[] = [];
   samples.forEach((p, i) => {
     const tangent = curve.getTangent(i / (samples.length - 1));
-    // Sideways from the curve, half the width each way
+    // Sideways from the curve, half the width each way.
     const normal = new T.Vector3(-tangent.z, 0, tangent.x)
       .normalize()
       .multiplyScalar(width / 2);
@@ -239,7 +239,7 @@ function buildWater(scene: T.Scene) {
   );
   (stream.material as T.MeshStandardMaterial).roughness = 0.2;
 
-  // The waterfall pouring off the island's edge, with drops falling through it
+  // The waterfall pouring off the island's edge, with drops falling through it.
   const falling = new T.Group();
   falling.position.set(6.55, -1.7, 0.05);
   scene.add(falling);
@@ -270,7 +270,7 @@ function buildWater(scene: T.Scene) {
     ),
   );
 
-  // Three rings that spread across the pond and fade
+  // Three rings that spread across the pond and fade.
   const ripples = Array.from({ length: 3 }, () => {
     const ring = mesh(
       new T.RingGeometry(0.35, 0.365, 48),

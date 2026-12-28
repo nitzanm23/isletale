@@ -22,6 +22,7 @@ interface Options {
   session: Session;
 }
 
+/** Plays the soundscape while the sound is on, in step with the story and the light. */
 export function useSoundscape({ on, night, session }: Options): void {
   const scape = useRef<Soundscape | null>(null);
   const latestNight = useRef(night);
@@ -44,7 +45,7 @@ export function useSoundscape({ on, night, session }: Options): void {
     };
     void sound.start().then((started) => started || waitForGesture());
 
-    // A hidden tab plays nothing. Coming back picks the sound up again
+    // A hidden tab plays nothing. Coming back picks the sound up again.
     const visibility = () =>
       document.hidden ? sound.stop() : void sound.start();
     document.addEventListener("visibilitychange", visibility);
@@ -67,7 +68,7 @@ export function useSoundscape({ on, night, session }: Options): void {
     if (cue) scape.current?.cue(cue);
   }, [session]);
 
-  // The audio device is released when the app goes away
+  // The audio device is released when the app goes away.
   useEffect(
     () => () => {
       scape.current?.dispose();

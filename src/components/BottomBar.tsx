@@ -8,6 +8,7 @@ import { CodeXml, Compass } from "lucide-react";
 import { useMode } from "../app/use-mode";
 import { useStudio } from "../app/StudioProvider";
 
+/** The open story's title and the portfolio credit. */
 export function BottomBar() {
   const { story } = useStudio();
   const mode = useMode();
@@ -23,7 +24,7 @@ export function BottomBar() {
         </span>
       </p>
       <div className="credit">
-        {/* A small logo before the credit, swapped for the night sky like the header's */}
+        {/* A small logo before the credit, swapped for the night sky like the header's. */}
         <img
           className="credit-logo credit-logo-day"
           src={`${import.meta.env.BASE_URL}brand/logo.svg`}

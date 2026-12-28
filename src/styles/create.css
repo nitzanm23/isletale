@@ -22,7 +22,7 @@
   transform: translateX(-50%);
 }
 
-/* An open panel takes the right side, so the toolbar centers on the island */
+/* An open panel takes the right side, so the toolbar centers on the island. */
 [data-panel="side"] .dock {
   left: calc((100% - 444px) / 2);
 }
@@ -767,7 +767,7 @@
   }
 }
 
-/* Messages while creating clear the toolbar and an object's quick actions */
+/* Messages while creating clear the toolbar and an object's quick actions. */
 [data-mode="create"] .toast-region {
   bottom: calc(var(--footer-h) + 164px);
 }

@@ -46,7 +46,7 @@ export function createLabels(
         element.className = "world-label";
         element.textContent = e.name;
         element.setAttribute("aria-label", `Walk to ${e.name}`);
-        // A click on a tag should not also count as a click on the ground behind it
+        // A click on a tag should not also count as a click on the ground behind it.
         element.addEventListener("pointerdown", (event) =>
           event.stopPropagation(),
         );
@@ -70,7 +70,7 @@ export function createLabels(
         tag.element.style.left = `${((projected.x + 1) / 2) * width}px`;
         tag.element.style.top = `${((-projected.y + 1) / 2) * height}px`;
         tag.element.disabled = !enabled;
-        // projected.z > 1 means the object is behind the camera
+        // projected.z > 1 means the object is behind the camera.
         tag.element.hidden =
           !visible || collected.includes(e.id) || projected.z > 1;
       }

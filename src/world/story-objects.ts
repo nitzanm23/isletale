@@ -64,7 +64,7 @@ export function createStoryObjects(scene: T.Scene): StoryObjects {
 
   return {
     sync(entities) {
-      // Only the fields that change how objects look or respond to clicks
+      // Only the fields that change how objects look or respond to clicks.
       const next = JSON.stringify(
         entities.map(({ id, kind, name, behavior, x, z, rotation, scale }) => [
           id,
@@ -86,7 +86,7 @@ export function createStoryObjects(scene: T.Scene): StoryObjects {
         model.position.set(e.x, 0, e.z);
         model.rotation.y = (e.rotation * Math.PI) / 180;
         model.scale.setScalar(e.scale);
-        // Every mesh knows its object, so a click on any part of the model finds it
+        // Every mesh knows its object, so a click on any part of the model finds it.
         model.traverse((o) => {
           o.userData.decoration = e.id;
           if (e.behavior !== "scenery") o.userData.interact = e.id;

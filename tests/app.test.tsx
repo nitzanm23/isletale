@@ -23,7 +23,7 @@ import { FakeAudioContext } from "./fake-audio.ts";
 
 // --- Stand-ins ---
 // The 3D world: visiting an object walks the player straight to it, and buttons stand in for
-// clicks on the island and on an object
+// clicks on the island and on an object.
 vi.mock("../src/world/WorldCanvas.tsx", () => ({
   default: function FakeWorld(props: {
     state: WorldState;
@@ -55,7 +55,7 @@ vi.mock("../src/world/WorldCanvas.tsx", () => ({
   },
 }));
 
-// The service worker registration (there is none in tests)
+// The service worker registration (there is none in tests).
 vi.mock("virtual:pwa-register/react", () => ({
   useRegisterSW: () => ({
     needRefresh: [false, () => {}],
@@ -74,7 +74,7 @@ async function visit(hash = "") {
   location.hash = hash;
   const user = userEvent.setup();
   render(<App repository={createLocalRepository(localStorage)} />);
-  // The 3D world starts with Play or Create. The welcome screen shows a picture
+  // The 3D world starts with Play or Create. The welcome screen shows a picture.
   if (hash) await screen.findByTestId("world");
   else await screen.findByRole("heading", { level: 1 });
   return user;
@@ -154,7 +154,7 @@ test("the quiet route reaches its ending, and the workshop still works afterward
     await screen.findByRole("heading", { name: "Your story found its way." }),
   );
   assert.equal(screen.getByTestId("world").dataset.paused, "true");
-  // An ending pauses play, but never the island in the workshop
+  // An ending pauses play, but never the island in the workshop.
   await user.click(screen.getByRole("link", { name: /Create/ }));
   assert.equal(screen.getByTestId("world").dataset.paused, "false");
 });
@@ -199,7 +199,7 @@ test("a new object is chosen, placed with a click, and opens ready to edit", asy
   const user = await visit("#/create");
   await openPanel(user, /^Add/);
   await user.click(screen.getByRole("button", { name: /^Character/ }));
-  // The tray steps aside so the whole island can be used
+  // The tray steps aside so the whole island can be used.
   assert.equal(
     screen.queryByRole("heading", { name: "Add to your island" }),
     null,
@@ -213,7 +213,7 @@ test("a new object is chosen, placed with a click, and opens ready to edit", asy
   );
   await user.click(screen.getByRole("radio", { name: /Ending/ }));
   assert.ok(screen.getByLabelText("Ending text"));
-  // The size and turn sliders are named by their labels, not by the numbers beside them
+  // The size and turn sliders are named by their labels, not by the numbers beside them.
   assert.equal(
     screen.getByRole("slider", { name: "Size" }).getAttribute("aria-valuetext"),
     "1.0 times",
@@ -231,7 +231,7 @@ test("a conversation grows by choosing a new part for a choice", async () => {
   await user.click(screen.getByRole("button", { name: "Click the island" }));
   await user.click(screen.getByRole("button", { name: "Add a choice" }));
   await user.selectOptions(screen.getByLabelText("Then"), "Go to a new part");
-  // The new part opens, already linked from the choice
+  // The new part opens, already linked from the choice.
   const part = screen.getByRole("button", { name: /^Part 2/ });
   assert.equal(part.getAttribute("aria-expanded"), "true");
   assert.equal(within(part).queryByText("Not linked"), null);
@@ -294,7 +294,7 @@ test("a new story starts empty, cannot be played yet, and the check explains why
   );
   assert.ok(screen.getByRole("button", { name: /Story 1 to fix/ }));
 
-  // Playing a story with errors opens the check instead
+  // Playing a story with errors opens the check instead.
   await user.click(screen.getByRole("link", { name: /Play/ }));
   assert.ok(
     await screen.findByRole("heading", { name: "A few loose threads" }),

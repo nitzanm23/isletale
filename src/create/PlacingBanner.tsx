@@ -11,6 +11,7 @@ import { useStudio } from "../app/StudioProvider";
 import { findEntity } from "../story/model";
 import { kindName } from "./assets";
 
+/** Says what the next click on the island will place, with a way to cancel. */
 export function PlacingBanner() {
   const { story, workspace, dispatch } = useStudio();
   const { placing, moving } = workspace;
@@ -26,7 +27,7 @@ export function PlacingBanner() {
   }, [placing, dispatch]);
 
   if (!placing) return null;
-  // Touch screens tap. Everything else clicks
+  // Touch screens tap. Everything else clicks.
   const tap =
     typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches
       ? "Tap"

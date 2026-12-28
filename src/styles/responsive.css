@@ -33,7 +33,7 @@
     display: none;
   }
 
-  /* The footer keeps the credit */
+  /* The footer keeps the credit. */
   .bottom-bar {
     justify-content: center;
   }
@@ -42,7 +42,7 @@
     display: none;
   }
 
-  /* No room beside the panel: the toolbar waits under it */
+  /* No room beside the panel: the toolbar waits under it. */
   [data-panel="side"] .dock {
     display: none;
   }
@@ -65,7 +65,7 @@
     font-size: 15px;
   }
 
-  /* Header: the logo (the mark only on phones), the mode switch, and round buttons */
+  /* Header: the logo (the mark only on phones), the mode switch, and round buttons. */
   .studio-header {
     top: 10px;
     grid-template-columns: auto 1fr auto;
@@ -97,7 +97,7 @@
     height: 38px;
   }
 
-  /* Footer: the credit only, on one line */
+  /* Footer: the credit only, on one line. */
   .bottom-bar {
     justify-content: center;
     font-size: 12px;
@@ -107,12 +107,12 @@
     display: none;
   }
 
-  /* Name tags crowd a small screen. The journal lists the same places as larger buttons */
+  /* Name tags crowd a small screen. The journal lists the same places as larger buttons. */
   .world-label {
     display: none;
   }
 
-  /* Welcome: low on the screen, so the island shows above it */
+  /* Welcome: low on the screen, so the island shows above it. */
   .welcome {
     top: auto;
     right: var(--edge);
@@ -139,7 +139,7 @@
     flex: 1 1 100%;
   }
 
-  /* Bottom sheets: the editing panels and story moments */
+  /* Bottom sheets: the editing panels and story moments. */
   .panel {
     top: auto;
     right: 0;
@@ -200,7 +200,7 @@
     padding: 16px 16px calc(var(--footer-h) + 20px);
   }
 
-  /* Toolbar: full width, labels under the icons */
+  /* Toolbar: full width, labels under the icons. */
   .dock {
     right: var(--edge);
     bottom: calc(var(--footer-h) + 8px);
@@ -316,7 +316,7 @@
 
 /* ========== COMPACT JOURNAL ========== */
 /* Every screen under 1000 px wide (except phones held sideways, which are too short): a short
-   card under the island, the places in one row */
+   card under the island, the places in one row. */
 @media (max-width: 1000px) and (min-height: 501px), (max-width: 760px) {
   .journal {
     top: auto;
@@ -421,13 +421,13 @@
     white-space: nowrap;
   }
 
-  /* A conversation, puzzle, or ending takes the journal's place */
+  /* A conversation, puzzle, or ending takes the journal's place. */
   [data-moment="true"] .journal,
   [data-moment="true"] .journal-toggle {
     display: none;
   }
 
-  /* Messages while playing appear under the header, clear of the journal */
+  /* Messages while playing appear under the header, clear of the journal. */
   [data-mode="play"] .toast-region {
     top: calc(var(--header-h) + 52px);
     bottom: auto;
@@ -435,7 +435,7 @@
 }
 
 /* ========== SMALLEST PHONES ========== */
-/* Under 420 px everything in the header gets a little smaller, so it all fits on one row */
+/* Under 420 px everything in the header gets a little smaller, so it all fits on one row. */
 @media (max-width: 420px) {
   .studio-header {
     gap: 6px;
@@ -492,7 +492,7 @@
 }
 
 /*
- * Under 360 px the mode switch shows its words without icons, so the four round buttons still fit
+ * Under 360 px the mode switch shows its words without icons, so the four round buttons still fit.
  */
 @media (max-width: 360px) {
   .mode-switch svg {

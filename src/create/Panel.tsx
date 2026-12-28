@@ -20,19 +20,20 @@ interface Props {
   children: ReactNode;
 }
 
+/** The frame of a creating panel: a heading, an optional way back and Done. */
 export function Panel({ title, overline, back, children }: Props) {
   const { dispatch } = useStudio();
   const heading = useRef<HTMLHeadingElement>(null);
   const close = () => dispatch({ type: "panel", panel: null });
 
-  // Opening a panel, or another object in it, moves focus to its title
+  // Opening a panel, or another object in it, moves focus to its title.
   useEffect(() => heading.current?.focus(), [title]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || document.querySelector("dialog[open]"))
         return;
-      // Leaving a field saves what was typed in it before the panel closes
+      // Leaving a field saves what was typed in it before the panel closes.
       (document.activeElement as HTMLElement | null)?.blur();
       dispatch({ type: "panel", panel: null });
     };

@@ -10,6 +10,7 @@ import { useNavigate } from "react-router";
 import { useStudio } from "../app/StudioProvider";
 import { loadWorld } from "../app/world-loader";
 
+/** The welcome screen, which starts loading the 3D world on the first hint of interest. */
 export function WelcomeRoute() {
   const { story } = useStudio();
   const navigate = useNavigate();

@@ -56,14 +56,14 @@ assert.ok(
 );
 
 // --- Service worker ---
-// The app shell answers page addresses only. Files like sitemap.xml must come from the server
+// The app shell answers page addresses only. Files like sitemap.xml must come from the server.
 assert.ok(
   readFileSync("dist/sw.js", "utf8").includes("denylist"),
   "The service worker would answer sitemap.xml with the app shell",
 );
 
 // --- Scripts ---
-// The 3D world loads lazily: the script index.html starts with must not contain Three.js
+// The 3D world loads lazily: the script index.html starts with must not contain Three.js.
 const assets = readdirSync("dist/assets");
 const entry = html.match(/src="[^"]*\/assets\/(index-[^"]+\.js)"/)?.[1];
 assert.ok(entry, "index.html lost its entry script");
@@ -74,7 +74,7 @@ assert.ok(
 
 // --- Fonts ---
 // DM Sans and DM Serif Display are bundled from Fontsource. Without them the app falls back to
-// system fonts
+// system fonts.
 for (const font of ["dm-sans-latin-", "dm-serif-display-latin-"])
   assert.ok(
     assets.some((file) => file.startsWith(font) && file.endsWith(".woff2")),

@@ -10,6 +10,7 @@ import { useStudio } from "../app/StudioProvider";
 import { BEHAVIORS } from "./assets";
 import { Panel } from "./Panel";
 
+/** Lists every object on the island. Choosing one opens it for editing. */
 export function ObjectsPanel() {
   const { story, dispatch } = useStudio();
   return (

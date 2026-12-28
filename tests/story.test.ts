@@ -74,7 +74,7 @@ test("helping the lanternkeeper leads through the puzzle to the kind ending", ()
   assert.equal(s.active, null);
   s = interactStory(demo, s, "moon-gate", at("moon-gate"));
   assert.match(s.ending!, /kinder way home/);
-  // Playing never changes the story itself
+  // Playing never changes the story itself.
   assert.equal(JSON.stringify(demo), before);
 });
 

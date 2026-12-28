@@ -12,6 +12,7 @@ import { nightFor } from "../app/workspace";
 import { saveSoundPreference } from "../sound/preference";
 import { soundSupported } from "../sound/use-soundscape";
 
+/** Day or night, sound, and back to the starting view. */
 export function WorldControls() {
   const { story, world, workspace, dispatch } = useStudio();
   const dark = nightFor(workspace, story.theme) > 0.5;

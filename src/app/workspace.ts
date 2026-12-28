@@ -84,7 +84,7 @@ export function workspaceReducer(
 ): Workspace {
   switch (action.type) {
     case "select":
-      // Choosing an object on the island shows its quick actions. An open editor follows it
+      // Choosing an object on the island shows its quick actions. An open editor follows it.
       return {
         ...state,
         selected: action.id,
@@ -95,7 +95,7 @@ export function workspaceReducer(
     case "panel":
       return { ...state, panel: action.panel, placing: null, moving: null };
     case "place":
-      // Placing needs the whole island, so every panel closes
+      // Placing needs the whole island, so every panel closes.
       return {
         ...state,
         placing: action.kind,

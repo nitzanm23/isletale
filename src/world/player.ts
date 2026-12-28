@@ -140,7 +140,7 @@ export function createPlayer(scene: T.Scene, spawn: Point): Player {
     body.legs[1]!.rotation.x = -stride;
     body.arms[0]!.rotation.x = -stride * 0.7;
     body.arms[1]!.rotation.x = stride * 0.7;
-    // A small bounce while walking, a slower breath while standing
+    // A small bounce while walking, a slower breath while standing.
     pos.y =
       GROUND +
       (moving ? Math.abs(Math.sin(t * 13)) * 0.04 : Math.sin(t * 2) * 0.012);
@@ -162,7 +162,7 @@ export function createPlayer(scene: T.Scene, spawn: Point): Player {
     step(dt, t, keys, animate) {
       let moving = false;
       if (keys.size) {
-        // Keys take over from a clicked walk
+        // Keys take over from a clicked walk.
         if (route.length || goal) stop();
         moving = stepByKeys(dt, keys);
       } else if (route.length) moving = stepByRoute(dt);

@@ -44,6 +44,7 @@ const partName = (i: number) => (i === 0 ? "Opening" : `Part ${i + 1}`);
 const preview = (text: string, length = 34) =>
   text.length > length ? `${text.slice(0, length)}…` : text;
 
+/** Edits one object's conversation, one part at a time. */
 export function DialogueEditor({ entity, story, onChange }: Props) {
   const nodes = entity.nodes;
   const [openId, setOpenId] = useState(nodes[0]?.id ?? "");
@@ -136,7 +137,7 @@ export function DialogueEditor({ entity, story, onChange }: Props) {
                             onChange={(e) => {
                               if (e.target.value !== NEW_PART)
                                 return update({ next: e.target.value });
-                              // A new part, already linked from this choice
+                              // A new part, already linked from this choice.
                               const added = addNode(nodes);
                               onChange(
                                 patchChoice(added.nodes, node.id, c.id, {

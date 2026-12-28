@@ -41,10 +41,10 @@ export function useStory(repository: StoryRepository): StoryState {
     return { history: startHistory(loaded.story), error: loaded.error };
   });
   const [history, setHistory] = useState(initial.history);
-  // A story read from storage is already saved. The demo on a first visit has nothing to lose yet
+  // A story read from storage is already saved. The demo on a first visit has nothing to lose yet.
   const [saved, setSaved] = useState(!initial.error);
   const [loadError, setLoadError] = useState(initial.error);
-  // Read by the callbacks below, so each one always works from the newest version
+  // Read by the callbacks below, so each one always works from the newest version.
   const current = useRef({
     history: initial.history,
     autosave: !initial.error,
@@ -70,7 +70,7 @@ export function useStory(repository: StoryRepository): StoryState {
       current.current.autosave = true;
       setLoadError("");
       const next = commit(current.current.history, story);
-      // Replacing with the same story still turns autosave back on, so save it now
+      // Replacing with the same story still turns autosave back on, so save it now.
       if (next === current.current.history)
         setSaved(repository.save(next.present));
       else apply(next);

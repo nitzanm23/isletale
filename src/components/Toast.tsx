@@ -13,6 +13,7 @@ import { useStudio } from "../app/StudioProvider";
 /** Long enough to read: at least 5.5 seconds, plus about 60 ms per character past the first 90. */
 const visibleFor = (text: string) => 5500 + Math.max(0, text.length - 90) * 60;
 
+/** The current message, announced to screen readers. */
 export function Toast() {
   const { workspace, session, dismissMessage } = useStudio();
   const message = workspace.toast || session.message;

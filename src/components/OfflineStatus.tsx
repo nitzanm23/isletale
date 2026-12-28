@@ -10,6 +10,7 @@ import { RefreshCw, X } from "lucide-react";
 import { useEffect } from "react";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
+/** Registers the service worker and asks before reloading for an update. */
 export function OfflineStatus() {
   const {
     needRefresh: [needRefresh, setNeedRefresh],

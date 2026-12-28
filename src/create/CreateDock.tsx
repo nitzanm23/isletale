@@ -17,6 +17,7 @@ import { useStudio } from "../app/StudioProvider";
 import type { Panel } from "../app/workspace";
 import { storyErrors } from "../story/inspect";
 
+/** The creating toolbar: add, objects, story, undo and redo. */
 export function CreateDock() {
   const { story, workspace, dispatch, undo, redo, canUndo, canRedo } =
     useStudio();
@@ -26,7 +27,7 @@ export function CreateDock() {
       type: "panel",
       panel: workspace.panel === panel ? null : panel,
     });
-  // Undo can remove the selected object, so the selection is cleared
+  // Undo can remove the selected object, so the selection is cleared.
   const step = (action: () => void) => () => {
     action();
     dispatch({ type: "select", id: null });

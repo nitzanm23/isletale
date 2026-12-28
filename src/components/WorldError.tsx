@@ -5,6 +5,7 @@
  * is always safe.
  */
 
+/** Tells the visitor the 3D view could not start, and that a reload is safe. */
 export function WorldError({ message }: { message: string }) {
   return (
     <div className="glass-card world-error" role="alert">

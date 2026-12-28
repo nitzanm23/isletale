@@ -13,6 +13,7 @@ import { Journal } from "../play/Journal";
 import { StoryOverlay } from "../play/StoryOverlay";
 import { storyErrors } from "../story/inspect";
 
+/** The play screen. Starts a fresh playthrough each time it opens. */
 export function PlayRoute() {
   const { story, startRun, notify, dispatch } = useStudio();
   const blocked = storyErrors(story).length > 0;
@@ -26,7 +27,7 @@ export function PlayRoute() {
       );
       return;
     }
-    // Once per visit to this screen (StrictMode runs effects twice in development)
+    // Once per visit to this screen (StrictMode runs effects twice in development).
     if (started.current) return;
     started.current = true;
     startRun();

@@ -28,12 +28,13 @@ import { nightFor } from "./workspace";
 const WorldCanvas = lazy(loadWorld);
 const poster = `${import.meta.env.BASE_URL}island`;
 
+/** The layout every screen shares, with the 3D world behind it. */
 export function Studio() {
   const { story, session, workspace, dispatch, play, world, notify, placeAt } =
     useStudio();
   const mode = useMode();
   const night = nightFor(workspace, story.theme);
-  // The world starts the first time Play or Create opens, then stays
+  // The world starts the first time Play or Create opens, then stays.
   const [started, setStarted] = useState(mode !== "welcome");
   if (mode !== "welcome" && !started) setStarted(true);
   const loading = started && !workspace.worldReady && !workspace.worldError;
@@ -43,7 +44,7 @@ export function Studio() {
     () => ({
       mode: mode === "create" ? "create" : "play",
       showLabels: mode === "play",
-      // A conversation or an ending pauses the world while playing, never while creating
+      // A conversation or an ending pauses the world while playing, never while creating.
       paused:
         mode === "welcome" ||
         !!workspace.dialog ||

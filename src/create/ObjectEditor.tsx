@@ -37,6 +37,7 @@ const REWARD_LABEL: Record<Behavior, string> = {
   ending: "When reached, remember",
 };
 
+/** Edits the chosen object, with the rarer settings folded away. */
 export function ObjectEditor() {
   const { story, edit, workspace, dispatch, notify } = useStudio();
   const e = findEntity(story, workspace.selected);

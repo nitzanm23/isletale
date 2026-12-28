@@ -42,6 +42,7 @@ export function box(
 ) {
   return mesh(new T.BoxGeometry(w, h, d), mat(color), parent, x, y, z);
 }
+
 // --- Landscape ---
 /** A pine of stacked cones. */
 export function tree(color = "#659b75", height = 2.5) {
@@ -190,6 +191,7 @@ export function cabin() {
   box(g, 0.65, 0.13, 0.4, "#aa9475", 0.25, 0.08, 1.05);
   return g;
 }
+
 // --- Characters ---
 /** The fox character. */
 export function foxModel() {
@@ -289,6 +291,7 @@ export function playerModel() {
   });
   return { group: g, legs, arms };
 }
+
 // --- Story objects ---
 /** The stone gate used for endings, with a glowing gem on top. */
 export function arch() {
@@ -356,6 +359,7 @@ export function pedestal() {
   g.add(gem);
   return g;
 }
+
 // --- By kind ---
 const BUILDERS: Record<EntityKind, () => T.Group> = {
   fox: foxModel,

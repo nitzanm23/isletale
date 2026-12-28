@@ -12,10 +12,11 @@ import { useMode } from "../app/use-mode";
 import { loadWorld } from "../app/world-loader";
 import { WorldControls } from "./WorldControls";
 
+/** The brand, the play and create switch, and the world controls. */
 export function Header() {
   const { dispatch } = useStudio();
   const mode = useMode();
-  // Pointing at a mode starts loading the 3D world
+  // Pointing at a mode starts loading the 3D world.
   const preload = () => void loadWorld();
   return (
     <header className="studio-header">

@@ -11,6 +11,7 @@ import { deleteEntity, duplicateEntity } from "../story/edit";
 import { findEntity, MAX_OBJECTS } from "../story/model";
 import { BEHAVIORS } from "./assets";
 
+/** Quick actions for the object chosen on the island. */
 export function SelectionBar() {
   const { story, edit, workspace, dispatch, notify } = useStudio();
   const e = findEntity(story, workspace.selected);

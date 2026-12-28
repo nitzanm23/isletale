@@ -11,6 +11,7 @@ import { useStudio } from "../app/StudioProvider";
 import { MAX_OBJECTS } from "../story/model";
 import { SCENERY, STORY_PIECES, type ShelfItem } from "./assets";
 
+/** Everything that can be placed on the island, with the next step suggested. */
 export function AddTray() {
   const { story, dispatch } = useStudio();
   const full = story.entities.length >= MAX_OBJECTS;

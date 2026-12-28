@@ -56,13 +56,13 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,svg,png,woff2,ico}"],
-        // Only the Latin font files are needed offline. Other scripts fall back to system fonts
+        // Only the Latin font files are needed offline. Other scripts fall back to system fonts.
         globIgnores: [
           "**/*-{cyrillic,cyrillic-ext,greek,latin-ext,vietnamese}-*.woff2",
         ],
         maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
         navigateFallback: "index.html",
-        // Files opened directly, such as sitemap.xml, come from the server, not the app shell
+        // Files opened directly, such as sitemap.xml, come from the server, not the app shell.
         navigateFallbackDenylist: [/\/[^/?]+\.[^/?]+$/],
         cleanupOutdatedCaches: true,
       },
@@ -71,10 +71,10 @@ export default defineConfig({
   build: {
     target: "es2022",
     sourcemap: false,
-    // Three.js alone is about 600 kB. It loads lazily with the 3D world, after the page appears
+    // Three.js alone is about 600 kB. It loads lazily with the 3D world, after the page appears.
     chunkSizeWarningLimit: 700,
   },
-  // Vitest reads this file too. Component tests opt into a simulated browser per file
+  // Vitest reads this file too. Component tests opt into a simulated browser per file.
   test: {
     include: ["tests/**/*.test.{ts,tsx}"],
     environment: "node",

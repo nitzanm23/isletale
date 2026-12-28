@@ -30,6 +30,7 @@ interface TextFieldProps {
   clean?(value: string): string;
 }
 
+/** A text field that keeps a draft while typing and saves on blur. */
 export function TextField({
   label,
   value,
@@ -44,7 +45,7 @@ export function TextField({
   const [draft, setDraft] = useState(value);
   const [last, setLast] = useState(value);
   const hintId = useId();
-  // A new value from outside (undo, another object) replaces the draft
+  // A new value from outside (undo, another object) replaces the draft.
   if (value !== last) {
     setLast(value);
     setDraft(value);

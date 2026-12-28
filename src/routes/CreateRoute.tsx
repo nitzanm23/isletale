@@ -15,6 +15,7 @@ import { PlacingBanner } from "../create/PlacingBanner";
 import { SelectionBar } from "../create/SelectionBar";
 import { StoryPanel } from "../create/StoryPanel";
 
+/** The create screen: the island, the toolbar and the open panel. */
 export function CreateRoute() {
   const { workspace } = useStudio();
   return (

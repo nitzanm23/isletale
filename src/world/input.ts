@@ -95,7 +95,7 @@ export function createInput(
   const keydown = (event: KeyboardEvent) => {
     if (handlers.ignoreKeys() || event.ctrlKey || event.metaKey || event.altKey)
       return;
-    // Typing in a field or using a dialog must never move the player
+    // Typing in a field or using a dialog must never move the player.
     const target = event.target as HTMLElement;
     if (target.closest("input, textarea, select, dialog, [contenteditable]"))
       return;

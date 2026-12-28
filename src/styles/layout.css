@@ -241,7 +241,7 @@
   color: var(--muted);
 }
 
-/* Sized to the one-line bar, a little quieter than the header's logo */
+/* Sized to the one-line bar, a little quieter than the header's logo. */
 .credit-logo {
   width: auto;
   height: 22px;

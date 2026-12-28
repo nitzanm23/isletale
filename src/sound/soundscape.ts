@@ -32,23 +32,23 @@ const MASTER = 0.55;
 const FADE = 0.6;
 const DAY_TO_NIGHT = 2.5;
 
-// Two chords in the same key: G major 7 by day, E minor 7 by night (frequencies in hertz)
+// Two chords in the same key: G major 7 by day, E minor 7 by night (frequencies in hertz).
 const DAY_CHORD = [196.0, 246.94, 293.66, 369.99];
 const NIGHT_CHORD = [164.81, 196.0, 246.94, 293.66];
 
 const CHIMES: Record<Cue, { notes: number[]; spread: number; length: number }> =
   {
-    // Two rising notes when a conversation or puzzle opens
+    // Two rising notes when a conversation or puzzle opens.
     meet: { notes: [659.25, 987.77], spread: 0.09, length: 1.1 },
-    // A bright arpeggio for something into the satchel
+    // A bright arpeggio for something into the satchel.
     collect: { notes: [783.99, 1174.66, 1567.98], spread: 0.07, length: 1.2 },
-    // Four steps up for a puzzle solved or a secret learned
+    // Four steps up for a puzzle solved or a secret learned.
     discover: {
       notes: [523.25, 659.25, 783.99, 1046.5],
       spread: 0.1,
       length: 1.4,
     },
-    // The whole chord at once, left to ring, for an ending
+    // The whole chord at once, left to ring, for an ending.
     ending: {
       notes: [523.25, 659.25, 783.99, 1046.5, 1318.51],
       spread: 0.03,
@@ -75,13 +75,13 @@ export function createSoundscape(
     const audio = createContext();
     master = audio.createGain();
     master.gain.value = 0;
-    // A gentle compressor keeps a chime over the chord from ever getting harsh
+    // A gentle compressor keeps a chime over the chord from ever getting harsh.
     const glue = audio.createDynamicsCompressor();
     glue.threshold.value = -18;
     glue.ratio.value = 3;
     master.connect(glue).connect(audio.destination);
 
-    // The chord, through one slowly breathing low-pass filter
+    // The chord, through one slowly breathing low-pass filter.
     const warmth = audio.createBiquadFilter();
     warmth.type = "lowpass";
     warmth.frequency.value = 900;
@@ -120,7 +120,7 @@ export function createSoundscape(
       audio.sampleRate,
     );
     const data = buffer.getChannelData(0);
-    // Brown noise (each sample a small step from the last) sounds like air rather than hiss
+    // Brown noise (each sample a small step from the last) sounds like air rather than hiss.
     let last = 0;
     for (let i = 0; i < data.length; i++) {
       last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
@@ -257,7 +257,7 @@ export function createSoundscape(
       try {
         await ctx.resume();
       } catch {
-        // Resolved below: the context stays suspended until the next click or key press
+        // Resolved below: the context stays suspended until the next click or key press.
       }
       if (ctx.state !== "running") return false;
       if (!on) {
@@ -277,7 +277,7 @@ export function createSoundscape(
       const audio = ctx;
       if (!audio) return;
       master.gain.setTargetAtTime(0, audio.currentTime, FADE / 3);
-      // Suspended once faded, so a silent page uses no audio processing
+      // Suspended once faded, so a silent page uses no audio processing.
       const timer = setTimeout(
         () => {
           timers.delete(timer);
@@ -299,7 +299,7 @@ export function createSoundscape(
       const out = placed(ctx, 0.35);
       notes.forEach((frequency, i) => {
         const at = ctx!.currentTime + i * spread;
-        // Each note is a sine with a quieter octave above it, which reads as a small bell
+        // Each note is a sine with a quieter octave above it, which reads as a small bell.
         for (const [multiple, loudness] of [
           [1, 0.09],
           [2, 0.025],

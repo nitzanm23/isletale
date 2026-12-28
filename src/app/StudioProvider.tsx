@@ -89,6 +89,7 @@ const matches = (query: string) =>
   typeof matchMedia === "function" && matchMedia(query).matches;
 
 // --- Provider ---
+/** Holds the state the screens share and the actions that change it. */
 export function StudioProvider({
   repository,
   children,
@@ -101,7 +102,7 @@ export function StudioProvider({
   const [workspace, dispatch] = useReducer(
     workspaceReducer,
     undefined,
-    // A saved story that could not be read is explained in the first message
+    // A saved story that could not be read is explained in the first message.
     () => ({
       ...initialWorkspace(
         matches("(prefers-reduced-motion: reduce)"),
@@ -159,9 +160,9 @@ export function StudioProvider({
         }
         edit(added.story);
         dispatch({ type: "placed" });
-        // A hint about an earlier missed spot no longer applies
+        // A hint about an earlier missed spot no longer applies.
         dispatch({ type: "toast", text: "" });
-        // A story piece opens ready to write. Scenery just stays selected
+        // A story piece opens ready to write. Scenery just stays selected.
         if (added.entity.behavior === "scenery")
           dispatch({ type: "select", id: added.entity.id });
         else dispatch({ type: "edit", id: added.entity.id });
@@ -193,7 +194,7 @@ export function StudioProvider({
 
   // --- Play ---
   const play = useMemo<PlayActions>(() => {
-    // Each step of play replaces the previous hint, so the newest message is the one on screen
+    // Each step of play replaces the previous hint, so the newest message is the one on screen.
     const step = (next: (s: Session) => Session) => {
       dispatch({ type: "toast", text: "" });
       setSession(next);

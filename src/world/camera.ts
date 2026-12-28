@@ -55,7 +55,7 @@ export function createCamera(
     const { width, height } = host.getBoundingClientRect();
     renderer.setSize(width, height);
     camera.aspect = width / Math.max(1, height);
-    // About 40 degrees across fits the island and the islet. Never narrower than 36 degrees tall
+    // About 40 degrees across fits the island and the islet. Never narrower than 36 degrees tall.
     const across = Math.tan(T.MathUtils.degToRad(20));
     camera.fov = Math.min(
       80,

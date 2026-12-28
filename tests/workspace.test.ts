@@ -22,7 +22,7 @@ test("choosing an object shows its quick actions; editing opens its panel", () =
   assert.equal(chosen.panel, null);
   const editing = reduce(chosen, { type: "edit", id: "finn" });
   assert.equal(editing.panel, "object");
-  // Choosing empty ground closes the editor, but not the objects list
+  // Choosing empty ground closes the editor, but not the objects list.
   assert.equal(reduce(editing, { type: "select", id: null }).panel, null);
   const listing = reduce(start, { type: "panel", panel: "objects" });
   assert.equal(reduce(listing, { type: "select", id: null }).panel, "objects");
@@ -33,7 +33,7 @@ test("placing closes every panel so the whole island can be used", () => {
   const placing = reduce(busy, { type: "place", kind: "gate" });
   assert.equal(placing.panel, null);
   assert.equal(placing.placing, "gate");
-  // Opening a panel stops placing
+  // Opening a panel stops placing.
   assert.equal(
     reduce(placing, { type: "panel", panel: "story" }).placing,
     null,
@@ -78,7 +78,7 @@ test("each theme opens in its own light until the player switches it", () => {
   assert.equal(nightFor(start, "moonlit"), 1);
   const dusk = reduce(start, { type: "night", theme: "woodland", value: 0.4 });
   assert.equal(nightFor(dusk, "woodland"), 0.4);
-  // A different theme starts from its own light again
+  // A different theme starts from its own light again.
   assert.equal(nightFor(dusk, "moonlit"), 1);
 });
 

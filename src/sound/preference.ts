@@ -37,6 +37,6 @@ export function saveSoundPreference(on: boolean, store = storage()): void {
   try {
     store?.setItem(SOUND_KEY, JSON.stringify({ on }));
   } catch {
-    // Not remembered, but the sound itself still follows the choice
+    // Not remembered, but the sound itself still follows the choice.
   }
 }

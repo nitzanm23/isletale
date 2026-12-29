@@ -3,10 +3,12 @@
  *
  * Runs after "vite build" (npm run build) and fails the build if the app shell, brand assets, the
  * island picture, fonts, manifest, or service worker are missing from dist/, if the 3D code is no
- * longer loaded separately from the page, or if the service worker would answer sitemap.xml.
+ * longer loaded separately from the page, if the service worker would answer sitemap.xml, or if
+ * the Content-Security-Policy would block an inline script.
  */
 
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 /** @typedef {{ purpose?: string }} ManifestIcon */
@@ -55,6 +57,23 @@ assert.ok(
   "index.html lost its manifest link",
 );
 
+// --- Content-Security-Policy ---
+// Every inline script must be allowed by its hash, and no inline script may run without one.
+const policy = html.match(
+  /http-equiv="Content-Security-Policy" content="([^"]+)"/,
+)?.[1];
+assert.ok(policy, "index.html lost its Content-Security-Policy");
+assert.doesNotMatch(policy, /'unsafe-eval'|script-src[^;]*'unsafe-inline'/);
+for (const [, code] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
+  const hash = createHash("sha256")
+    .update(code ?? "")
+    .digest("base64");
+  assert.ok(
+    policy.includes(`'sha256-${hash}'`),
+    "The Content-Security-Policy does not allow an inline script",
+  );
+}
+
 // --- Service worker ---
 // The app shell answers page addresses only. Files like sitemap.xml must come from the server.
 assert.ok(
@@ -82,5 +101,5 @@ for (const font of ["dm-sans-latin-", "dm-serif-display-latin-"])
   );
 
 console.log(
-  "Build verified: application shell, brand assets, island picture, fonts, lazy 3D world, manifest, and service worker.",
+  "Build verified: application shell, Content-Security-Policy, brand assets, island picture, fonts, lazy 3D world, manifest, and service worker.",
 );

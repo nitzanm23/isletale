@@ -98,6 +98,7 @@ The island stays in front of you the whole time. A toolbar at the bottom opens o
 - **Undo that matches how people type:** Text fields keep a draft and commit on blur, so a sentence is one undo step, not one per letter. Edits that change nothing are not recorded.
 - **Safe saving:** If the saved story cannot be read, the demo opens and autosave stays off until you choose a new story, so the unreadable copy is never overwritten. Storage goes through a `StoryRepository` interface, so a server can replace the browser without touching the components.
 - **Validated imports:** `story/parse.ts` checks every field, limit, and position (objects must stand on walkable ground), rejects duplicate ids, and drops undeclared properties. Story text is always rendered as text, never as HTML.
+- **A Content-Security-Policy:** The built page runs scripts only from the site and connects nowhere else, so a story file someone shares could not run code even if it got past the import checks. Vite adds the policy at build time, and the build check fails if it is missing or would allow an inline script without its hash.
 - **Hash routing on purpose:** The three screens are routes (`#/`, `#/play`, `#/create`) with React Router. GitHub Pages serves static files only and cannot send every path to `index.html`, so the routes live in the address's hash.
 - **One origin, many projects:** The storage keys follow the `isletale:story:v1` convention (with `isletale:sound:v1` for the sound choice) because my projects share one GitHub Pages origin.
 

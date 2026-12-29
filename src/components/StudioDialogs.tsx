@@ -19,7 +19,7 @@ import {
 } from "../story/model";
 import { Modal } from "./Modal";
 
-/** The field guide, the new-story form and the confirmations. */
+/** The field guide, the new-story form, and the confirmations. */
 export function StudioDialogs() {
   const { workspace, dispatch } = useStudio();
   const close = () => dispatch({ type: "dialog", dialog: null });

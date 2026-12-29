@@ -17,7 +17,7 @@ import { useStudio } from "../app/StudioProvider";
 import type { Panel } from "../app/workspace";
 import { storyErrors } from "../story/inspect";
 
-/** The creating toolbar: add, objects, story, undo and redo. */
+/** The creating toolbar: add, objects, story, undo, and redo. */
 export function CreateDock() {
   const { story, workspace, dispatch, undo, redo, canUndo, canRedo } =
     useStudio();

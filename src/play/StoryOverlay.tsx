@@ -13,7 +13,7 @@ import { useStudio } from "../app/StudioProvider";
 import { findEntity, SIGILS, type Entity, type Session } from "../story/model";
 import { choiceHint, requirement } from "../story/runtime";
 
-/** The conversation, puzzle or ending open over the world. */
+/** The conversation, puzzle, or ending open over the world. */
 export function StoryOverlay() {
   const { story, session } = useStudio();
   if (session.ending) return <EndingCard text={session.ending} />;

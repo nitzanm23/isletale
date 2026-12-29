@@ -14,7 +14,7 @@ import type { StoryRepository } from "../story/repository";
 import { Studio } from "./Studio";
 import { StudioProvider } from "./StudioProvider";
 
-/** The router: the welcome, play and create screens inside the studio layout. */
+/** The router: the welcome, play, and create screens inside the studio layout. */
 export function App({ repository }: { repository: StoryRepository }) {
   return (
     <HashRouter>

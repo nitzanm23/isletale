@@ -28,7 +28,7 @@ interface Props {
   ref?: Ref<WorldHandle>;
 }
 
-/** Mounts the world engine, sends it each new state and forwards its events. */
+/** Mounts the world engine, sends it each new state, and forwards its events. */
 export default function WorldCanvas({ state, events, onReady, ref }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const world = useRef<World | null>(null);

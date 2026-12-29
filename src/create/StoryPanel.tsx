@@ -23,7 +23,7 @@ import { TEXT_LIMITS, THEMES, themes, type Theme } from "../story/model";
 import { TextField } from "./fields";
 import { Panel } from "./Panel";
 
-/** The story's readiness, its details and the story file. */
+/** The story's readiness, its details, and the story file. */
 export function StoryPanel() {
   const { story, edit, workspace, dispatch, saved, importFile } = useStudio();
   const file = useRef<HTMLInputElement>(null);

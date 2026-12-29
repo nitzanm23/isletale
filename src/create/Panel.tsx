@@ -20,7 +20,7 @@ interface Props {
   children: ReactNode;
 }
 
-/** The frame of a creating panel: a heading, an optional way back and Done. */
+/** The frame of a creating panel: a heading, an optional way back, and Done. */
 export function Panel({ title, overline, back, children }: Props) {
   const { dispatch } = useStudio();
   const heading = useRef<HTMLHeadingElement>(null);

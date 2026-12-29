@@ -82,5 +82,5 @@ for (const font of ["dm-sans-latin-", "dm-serif-display-latin-"])
   );
 
 console.log(
-  "Build verified: application shell, brand assets, island picture, fonts, lazy 3D world, manifest and service worker.",
+  "Build verified: application shell, brand assets, island picture, fonts, lazy 3D world, manifest, and service worker.",
 );

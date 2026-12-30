@@ -32,9 +32,9 @@ const POLICY: Record<string, string[]> = {
 };
 
 /**
- * Adds the policy as a meta tag to the built page. script-src allows the site's own files and, by its
- * SHA-256 hash, any inline script the page keeps, so changing one cannot break the page.
- * Only in the build: the dev server injects scripts of its own for live reload.
+ * Adds the policy as a meta tag to the built page. script-src allows the site's own files and any
+ * inline script the page keeps, by its SHA-256 hash, so changing one cannot break the page. Only in
+ * the build: the dev server injects scripts of its own for live reload.
  */
 function contentSecurityPolicy(): Plugin {
   return {
